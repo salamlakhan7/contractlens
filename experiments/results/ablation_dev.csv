@@ -1,0 +1,17 @@
+method,metric,mean,ci_lo,ci_hi
+random,Recall@1,0.0288,0.0152,0.043
+random,Recall@3,0.0887,0.0639,0.114
+random,Recall@5,0.1415,0.1054,0.1786
+random,MRR@10,0.0825,0.064,0.1021
+dense,Recall@1,0.4532,0.4051,0.5024
+dense,Recall@3,0.6355,0.5889,0.6825
+dense,Recall@5,0.7554,0.7219,0.7885
+dense,MRR@10,0.5704,0.5316,0.6096
+bm25,Recall@1,0.47,0.4212,0.5188
+bm25,Recall@3,0.6427,0.601,0.6837
+bm25,Recall@5,0.7098,0.6704,0.7469
+bm25,MRR@10,0.5729,0.5326,0.6124
+hybrid_rrf,Recall@1,0.5252,0.4724,0.575
+hybrid_rrf,Recall@3,0.717,0.6792,0.7533
+hybrid_rrf,Recall@5,0.7914,0.7564,0.8252
+hybrid_rrf,MRR@10,0.6395,0.6015,0.676
