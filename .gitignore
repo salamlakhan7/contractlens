@@ -1,0 +1,8 @@
+.venv/
+.env
+data/raw/
+data/indexes/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/processed/contracts.jsonl
