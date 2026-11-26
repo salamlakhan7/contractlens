@@ -1,0 +1,29 @@
+# ContractLens: progress log
+
+Goal: measured legal-contract RAG (CUAD, CC BY 4.0). Every stage is compared against the previous one.
+
+## Locked decisions
+- Splits by contract: train 357 / dev 76 / test 77 (seed 42). TEST IS SEALED until the final run.
+- Chunking 800/120 chars, offsets preserved. Hit = overlap >= min(50% of answer, 200 chars).
+- Metrics: Recall@1/3/5, MRR@10, 95% bootstrap CI resampling contracts; paired diffs vs previous stage.
+- Embedder baseline: all-MiniLM-L6-v2. Reranker: ms-marco-MiniLM-L-6-v2 (top-20 pool).
+- Abstain thresholds (raw logits, chosen on dev): confident >= -2.45, not found < -5.79.
+- Fine-tune: 5 train phrasings per category; original question + 2 held-out phrasings never trained on.
+
+## Dev results (417 answerable questions)
+| Method | R@1 | R@5 | MRR@10 |
+| Random | 0.029 | 0.141 | 0.082 |
+| Dense | 0.453 | 0.755 | 0.570 |
+| Hybrid RRF | 0.525 | 0.791 | 0.639 |
+| Hybrid + rerank | 0.645 | 0.851 | 0.735 |
+Hybrid top-20 ceiling: 93.5%. Rerank cost ~1.3 s/question on CPU.
+Abstention AUROC 0.81 (weak: Termination For Convenience 0.63, Exclusivity 0.70).
+
+## Known weak spots
+Exclusivity, Non-Compete (small n), hybrid hurt Expiration Date until re-ranking.
+Fine-tune negatives are BM25 easy negatives (not true hard negatives).
+
+## Next
+1. Fine-tune embedder on Kaggle -> evaluate on original + held-out phrasings.
+2. Groq generation with citation check. 3. Small agent (grade, rewrite, retry).
+4. One final test-split run, README with results table + CUAD attribution.
