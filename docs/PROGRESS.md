@@ -38,3 +38,7 @@ ft_dense original R@1 0.775 / R@5 0.942 / MRR 0.849. Adding BM25 (RRF w1-3) or t
 makes it worse or no better (re-ranker: R@1 -0.110 [-0.157,-0.061]). Primary system = ft_dense (declared on dev).
 Caveat: re-ranker disagrees with CUAD labeling convention; one re-ranker, BM25 weight <= 3 tested.
 Abstention must be recalibrated for ft_dense (old thresholds were base re-ranker logits).
+
+FT per-category (dev): Exclusivity R@5 0.22 -> 0.78, Governing Law 0.75 -> 0.99; weakest R@1: Non-Compete 0.53, Change Of Control 0.57 (small n), Exclusivity 0.59.
+Abstention with ft cosine: global AUROC 0.790, mean per-category 0.880 (scale differs by category). Old reranker logit: 0.809 / 0.826.
+Next: category z-scoring + reranker as verifier on top-1 only; thresholds saved to configs/abstain_dev.json.
