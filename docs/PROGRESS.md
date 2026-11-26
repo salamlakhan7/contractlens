@@ -32,3 +32,9 @@ Fine-tuned MiniLM (Kaggle, 1 epoch, 9,655 triples, train contracts only), dense 
 original R@1 0.453 -> 0.775, R@5 0.755 -> 0.942; held-out phrasings R@5 +0.18 to +0.19 (CIs exclude 0).
 Equal-weight RRF with the fine-tuned model scores below fine-tuned dense alone.
 Limits: same 12 clause types; one seed; 2-GPU DataParallel; AI-drafted phrasings.
+
+Full ablation with fine-tuned embedder (dev): ft_dense is best on original + both held-out sets.
+ft_dense original R@1 0.775 / R@5 0.942 / MRR 0.849. Adding BM25 (RRF w1-3) or the generic cross-encoder
+makes it worse or no better (re-ranker: R@1 -0.110 [-0.157,-0.061]). Primary system = ft_dense (declared on dev).
+Caveat: re-ranker disagrees with CUAD labeling convention; one re-ranker, BM25 weight <= 3 tested.
+Abstention must be recalibrated for ft_dense (old thresholds were base re-ranker logits).
