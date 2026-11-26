@@ -1,12 +1,13 @@
 chunking:
   size: 800
   overlap: 120
-embedder: sentence-transformers/all-MiniLM-L6-v2
-reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+embedder_base: sentence-transformers/all-MiniLM-L6-v2
+embedder_ft: models/minilm-contracts-ft          # primary retriever, declared on dev
+reranker: cross-encoder/ms-marco-MiniLM-L-6-v2   # used only as the abstention verifier
 retrieval:
-  pool: 20
-  rrf_k: 60
+  top_k: 5
 abstain:
-  # raw cross-encoder logits, chosen on dev only; test split untouched
-  confident_above: -2.45
-  not_found_below: -5.79
+  scorer: reranker_top1
+  # raw cross-encoder logits on the top-1 chunk, chosen on dev only (see configs/abstain_dev.json)
+  confident_above: -6.788
+  not_found_below: -8.806

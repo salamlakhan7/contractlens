@@ -42,3 +42,11 @@ Abstention must be recalibrated for ft_dense (old thresholds were base re-ranker
 FT per-category (dev): Exclusivity R@5 0.22 -> 0.78, Governing Law 0.75 -> 0.99; weakest R@1: Non-Compete 0.53, Change Of Control 0.57 (small n), Exclusivity 0.59.
 Abstention with ft cosine: global AUROC 0.790, mean per-category 0.880 (scale differs by category). Old reranker logit: 0.809 / 0.826.
 Next: category z-scoring + reranker as verifier on top-1 only; thresholds saved to configs/abstain_dev.json.
+
+Abstention (ft retrieval, dev): re-ranker logit on top-1 chunk, global AUROC 0.831 [0.799, 0.862]; ties with z-cosine + z-reranker.
+Category z-scoring hurt global AUROC (0.773). Thresholds -6.788 / -8.806 frozen in default.yaml.
+Dev zones: confident 77.7% answerable / 26.7% unanswerable; not found 10.1% / 57.0%.
+Weakness: ~27% of unanswerable questions look confident -> the LLM stage must catch them.
+
+Groq (key list, Nov 2026): llama-3.3-70b NOT available. Generator = openai/gpt-oss-120b (fallback gpt-oss-20b). API options verified by scripts/smoke_groq.py.
+Next: generation script on a stratified dev sample (10 answerable + 10 unanswerable per category = 240 questions): ft_dense top-5 -> re-ranker top-1 abstention -> LLM answer with chunk citations -> citation check. Test split still sealed.
