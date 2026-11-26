@@ -56,3 +56,7 @@ Caveats: n~10 per category; "unanswerable" may include annotation gaps (14 false
 Quote diagnostic (54 of 101 FOUND failed strict exact-quote): 29 fragments joined by "..." (each fragment verbatim), 3 verbatim w/ wrong [n], 22 not verbatim anywhere (mean longest verbatim stretch 69%).
 => strict check was too strict; ~22% of FOUND quotes are altered/paraphrased. Prompt NOT tuned on dev. Product rule: UI shows the retrieved passage, not the model's quote.
 Next: hand-read false answers (scripts/show_false_answers.py -> false_answers.txt), then final sealed test run + README.
+
+Hand review of 20 cases (one reader, not a lawyer): of 14 false answers, 7 clear model errors, 2 probable label gaps, 2 "non-exclusive" statements (verdict-semantics issue), 3 ambiguous.
+Exclusivity has 5/14 false answers (clause can exist and say NO; FOUND/NOT_FOUND cannot express that). Uncapped Liability question wording invited exclusion clauses.
+Checker bugs found: U+2011 hyphens not normalized; full-width citations 【n】 not parsed; both only affect measurement. Prompt v1 stays frozen for the sealed test; v2 (three-way verdict) = future work.
