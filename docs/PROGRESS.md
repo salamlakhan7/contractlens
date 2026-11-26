@@ -60,3 +60,7 @@ Next: hand-read false answers (scripts/show_false_answers.py -> false_answers.tx
 Hand review of 20 cases (one reader, not a lawyer): of 14 false answers, 7 clear model errors, 2 probable label gaps, 2 "non-exclusive" statements (verdict-semantics issue), 3 ambiguous.
 Exclusivity has 5/14 false answers (clause can exist and say NO; FOUND/NOT_FOUND cannot express that). Uncapped Liability question wording invited exclusion clauses.
 Checker bugs found: U+2011 hyphens not normalized; full-width citations 【n】 not parsed; both only affect measurement. Prompt v1 stays frozen for the sealed test; v2 (three-way verdict) = future work.
+
+Corrected dev generation: grounded-correct 68.3% [60.3, 76.5] (sensitivity 69.2%); quote tiers on 101 FOUND: exact 57.4%, ellipsis-joined verbatim 27.7%, not verified 14.9% (not yet inspected; NOT claimed as paraphrase).
+Earlier claim "22% altered/paraphrased" retracted (it was mostly a normalization bug).
+FROZEN before test: ft_dense retriever, abstain thresholds -6.788 / -8.806, prompt v1, chunking 800/120. Test run = one pass; no tuning afterwards.
