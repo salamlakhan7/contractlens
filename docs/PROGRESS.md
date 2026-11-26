@@ -52,3 +52,7 @@ answerable top-5 contains answer 95.0%; system answers 72.5%; grounded-correct 6
 Unanswerable false-answer rate: 45.4% [35.4,55.6] similarity zone only -> 11.8% [5.3,19.2] after LLM verdict.
 Citations valid 99.0%; exact quote verified only 46.5% (101 FOUND): diagnosing parser vs real mismatch (scripts/inspect_quotes.py).
 Caveats: n~10 per category; "unanswerable" may include annotation gaps (14 false answers not yet read by hand); thresholds tuned on dev.
+
+Quote diagnostic (54 of 101 FOUND failed strict exact-quote): 29 fragments joined by "..." (each fragment verbatim), 3 verbatim w/ wrong [n], 22 not verbatim anywhere (mean longest verbatim stretch 69%).
+=> strict check was too strict; ~22% of FOUND quotes are altered/paraphrased. Prompt NOT tuned on dev. Product rule: UI shows the retrieved passage, not the model's quote.
+Next: hand-read false answers (scripts/show_false_answers.py -> false_answers.txt), then final sealed test run + README.

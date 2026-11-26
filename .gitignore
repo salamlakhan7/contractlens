@@ -8,3 +8,4 @@ __pycache__/
 data/processed/contracts.jsonl
 data/finetune/
 models/
+false_answers.txt
