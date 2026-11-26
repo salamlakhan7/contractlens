@@ -27,3 +27,8 @@ Fine-tune negatives are BM25 easy negatives (not true hard negatives).
 1. Fine-tune embedder on Kaggle -> evaluate on original + held-out phrasings.
 2. Groq generation with citation check. 3. Small agent (grade, rewrite, retry).
 4. One final test-split run, README with results table + CUAD attribution.
+
+Fine-tuned MiniLM (Kaggle, 1 epoch, 9,655 triples, train contracts only), dense retrieval, dev:
+original R@1 0.453 -> 0.775, R@5 0.755 -> 0.942; held-out phrasings R@5 +0.18 to +0.19 (CIs exclude 0).
+Equal-weight RRF with the fine-tuned model scores below fine-tuned dense alone.
+Limits: same 12 clause types; one seed; 2-GPU DataParallel; AI-drafted phrasings.
