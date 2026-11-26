@@ -7,7 +7,7 @@ Goal: measured legal-contract RAG (CUAD, CC BY 4.0). Every stage is compared aga
 - Chunking 800/120 chars, offsets preserved. Hit = overlap >= min(50% of answer, 200 chars).
 - Metrics: Recall@1/3/5, MRR@10, 95% bootstrap CI resampling contracts; paired diffs vs previous stage.
 - Embedder baseline: all-MiniLM-L6-v2. Reranker: ms-marco-MiniLM-L-6-v2 (top-20 pool).
-- Abstain thresholds (raw logits, chosen on dev): confident >= -2.45, not found < -5.79.
+- - Abstain (final, dev): re-ranker logit on top-1 chunk of ft_dense; confident >= -6.788, not found < -8.806 (configs/abstain_dev.json). Old -2.45/-5.79 thresholds are obsolete. not found < -5.79.
 - Fine-tune: 5 train phrasings per category; original question + 2 held-out phrasings never trained on.
 
 ## Dev results (417 answerable questions)
@@ -23,10 +23,6 @@ Abstention AUROC 0.81 (weak: Termination For Convenience 0.63, Exclusivity 0.70)
 Exclusivity, Non-Compete (small n), hybrid hurt Expiration Date until re-ranking.
 Fine-tune negatives are BM25 easy negatives (not true hard negatives).
 
-## Next
-1. Fine-tune embedder on Kaggle -> evaluate on original + held-out phrasings.
-2. Groq generation with citation check. 3. Small agent (grade, rewrite, retry).
-4. One final test-split run, README with results table + CUAD attribution.
 
 Fine-tuned MiniLM (Kaggle, 1 epoch, 9,655 triples, train contracts only), dense retrieval, dev:
 original R@1 0.453 -> 0.775, R@5 0.755 -> 0.942; held-out phrasings R@5 +0.18 to +0.19 (CIs exclude 0).
@@ -50,3 +46,9 @@ Weakness: ~27% of unanswerable questions look confident -> the LLM stage must ca
 
 Groq (key list, Nov 2026): llama-3.3-70b NOT available. Generator = openai/gpt-oss-120b (fallback gpt-oss-20b). API options verified by scripts/smoke_groq.py.
 Next: generation script on a stratified dev sample (10 answerable + 10 unanswerable per category = 240 questions): ft_dense top-5 -> re-ranker top-1 abstention -> LLM answer with chunk citations -> citation check. Test split still sealed.
+
+Generation (dev sample 239 q, gpt-oss-120b, prompt v1 written once, not tuned on dev):
+answerable top-5 contains answer 95.0%; system answers 72.5%; grounded-correct 67.5% [59.3,75.9]; precision when answering 93.1%.
+Unanswerable false-answer rate: 45.4% [35.4,55.6] similarity zone only -> 11.8% [5.3,19.2] after LLM verdict.
+Citations valid 99.0%; exact quote verified only 46.5% (101 FOUND): diagnosing parser vs real mismatch (scripts/inspect_quotes.py).
+Caveats: n~10 per category; "unanswerable" may include annotation gaps (14 false answers not yet read by hand); thresholds tuned on dev.
