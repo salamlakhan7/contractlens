@@ -1,7 +1,7 @@
 ﻿import json, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-p = r"data\raw\cuad\CUAD_v1\CUAD_v1.json"
+p = "data/raw/cuad/CUAD_v1/CUAD_v1.json"
 d = json.load(open(p, encoding="utf-8"))
 
 total = sum(len(pa["qas"]) for c in d["data"] for pa in c["paragraphs"])

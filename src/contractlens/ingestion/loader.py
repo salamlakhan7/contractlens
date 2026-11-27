@@ -1,7 +1,7 @@
 import json
 
 
-def load_contracts(split, path=r"data\processed\contracts.jsonl"):
+def load_contracts(split, path="data/processed/contracts.jsonl"):
     out = {}
     with open(path, encoding="utf-8") as f:
         for line in f:
@@ -11,7 +11,7 @@ def load_contracts(split, path=r"data\processed\contracts.jsonl"):
     return out
 
 
-def load_gold(split, answerable_only=True, path=r"data\gold\gold_questions.jsonl"):
+def load_gold(split, answerable_only=True, path="data/gold/gold_questions.jsonl"):
     rows = []
     with open(path, encoding="utf-8") as f:
         for line in f:

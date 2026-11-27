@@ -2,7 +2,7 @@
 from collections import defaultdict
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-d = json.load(open(r"data\raw\cuad\CUAD_v1\CUAD_v1.json", encoding="utf-8"))
+d = json.load(open("data/raw/cuad/CUAD_v1/CUAD_v1.json", encoding="utf-8"))
 cnt = defaultdict(int); lens = defaultdict(list)
 for c in d["data"]:
     for pa in c["paragraphs"]:

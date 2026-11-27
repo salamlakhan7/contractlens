@@ -9,11 +9,11 @@ from contractlens.evaluation.metrics import first_hit_rank, rank_metrics, bootst
 SPLIT, SIZE, OVERLAP = "dev", 800, 120
 
 contracts = {}
-for line in open(r"data\processed\contracts.jsonl", encoding="utf-8"):
+for line in open("data/processed/contracts.jsonl", encoding="utf-8"):
     r = json.loads(line)
     if r["split"] == SPLIT:
         contracts[r["contract_id"]] = r
-gold = [json.loads(l) for l in open(r"data\gold\gold_questions.jsonl", encoding="utf-8")]
+gold = [json.loads(l) for l in open("data/gold/gold_questions.jsonl", encoding="utf-8")]
 gold = [g for g in gold if g["split"] == SPLIT and g["answerable"]]
 
 chunks, offs, texts = {}, {}, []

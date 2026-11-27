@@ -4,10 +4,10 @@ sys.path.insert(0, "src")
 from contractlens.ingestion.chunking import chunk_text
 
 contracts = {}
-for line in open(r"data\processed\contracts.jsonl", encoding="utf-8"):
+for line in open("data/processed/contracts.jsonl", encoding="utf-8"):
     r = json.loads(line)
     contracts[r["contract_id"]] = r
-gold = [json.loads(l) for l in open(r"data\gold\gold_questions.jsonl", encoding="utf-8")]
+gold = [json.loads(l) for l in open("data/gold/gold_questions.jsonl", encoding="utf-8")]
 gold = [g for g in gold if g["answerable"] and g["split"] in ("train", "dev")]
 print("answerable questions used (train+dev only):", len(gold))
 

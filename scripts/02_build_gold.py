@@ -1,7 +1,7 @@
 ﻿import json, random, os
 from collections import Counter
 
-JSON_PATH = r"data\raw\cuad\CUAD_v1\CUAD_v1.json"
+JSON_PATH = "data/raw/cuad/CUAD_v1/CUAD_v1.json"
 SEED = 42
 
 QUESTIONS = {
