@@ -64,3 +64,18 @@ Checker bugs found: U+2011 hyphens not normalized; full-width citations 【n】 
 Corrected dev generation: grounded-correct 68.3% [60.3, 76.5] (sensitivity 69.2%); quote tiers on 101 FOUND: exact 57.4%, ellipsis-joined verbatim 27.7%, not verified 14.9% (not yet inspected; NOT claimed as paraphrase).
 Earlier claim "22% altered/paraphrased" retracted (it was mostly a normalization bug).
 FROZEN before test: ft_dense retriever, abstain thresholds -6.788 / -8.806, prompt v1, chunking 800/120. Test run = one pass; no tuning afterwards.
+
+SEALED TEST RUN (77 contracts, 421 answerable / 503 unanswerable, single pass, nothing changed after seeing results):
+original wording R@1/R@5/MRR: base dense 0.439/0.774/0.583; base hybrid+rerank 0.575/0.876/0.698; ft_dense 0.765/0.950/0.848.
+Paired ft_dense vs base_dense R@1 +0.325 [+0.273,+0.383]; vs base hybrid+rerank R@1 +0.190 [+0.143,+0.237]. Held-out phrasings gains +0.157..+0.247 (CIs exclude 0).
+ft + re-ranker and ft + BM25 are worse than ft_dense (re-ranker R@1 -0.171 [paired, ft_dense minus ft+rerank +0.171 [+0.121,+0.220]]).
+Abstention on test: AUROC 0.851 [0.828,0.873]; zones 79.8/24.9, 11.9/15.5, 8.3/59.6 (answerable/unanswerable %).
+Base hybrid vs base dense Recall@5 was flat on test (0.779 vs 0.774; paired CI not computed).
+Next: test generation (scripts/run_test_generation.py), then README.
+
+TEST generation (240-question stratified sample, frozen prompt v1, gpt-oss-120b, nothing tuned after seeing results):
+answerable: top-5 contains answer 91.7%; system answers 68.3%; grounded-correct 63.3% [54.8,71.5]; precision when answering 92.7%.
+unanswerable false-answer rate: 37.5% [28.6,45.9] similarity zone only -> 5.8% [2.4,9.8] after LLM verdict (dev 11.8% [5.3,19.2]; CIs overlap).
+Quote tiers on 89 FOUND: exact 61.8%, ellipsis-joined verbatim 27.0%, not verified 11.2% (not inspected; not claimed as paraphrase).
+Interpretation: precision stable; recall ~68% of answerable; false-answer rate between ~2% and ~20% across dev/test samples.
+Not done: hand review of test false answers; seed variance; unseen clause types; prompt v2 (three-way verdict); the agent loop (not built).
