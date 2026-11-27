@@ -79,3 +79,10 @@ unanswerable false-answer rate: 37.5% [28.6,45.9] similarity zone only -> 5.8% [
 Quote tiers on 89 FOUND: exact 61.8%, ellipsis-joined verbatim 27.0%, not verified 11.2% (not inspected; not claimed as paraphrase).
 Interpretation: precision stable; recall ~68% of answerable; false-answer rate between ~2% and ~20% across dev/test samples.
 Not done: hand review of test false answers; seed variance; unseen clause types; prompt v2 (three-way verdict); the agent loop (not built).
+
+STATUS (end of batch 2): sealed dev and test results done; refactor with regression check done (test_retrieval.csv reproduced exactly; dev SANITY matches).
+Package entry point: src/contractlens/pipeline.py (ContractLens.ask), demo: scripts/demo_ask.py (works on c000). 19 tests pass. Sealed scripts 12 and 21 intentionally NOT rewritten (they produced the reported numbers).
+Batch 3 TODO: (1) demo prints full cited passage with the quote highlighted; (2) upload models/minilm-contracts-ft to the Hugging Face Hub, point config to it;
+(3) add the Kaggle fine-tuning notebook to notebooks/ (no keys/paths); (4) short requirements.txt + requirements-lock.txt;
+(5) README.md (results table, limits, reproduce steps), docs/DECISIONS.md, docs/LIMITATIONS.md; (6) optional Streamlit demo; (7) pre-publish check: secrets, author email, repo public.
+Not claimed anywhere: seed variance, unseen clause types, hand-reviewed test false answers, the agent loop (not built).

@@ -2,12 +2,11 @@ chunking:
   size: 800
   overlap: 120
 embedder_base: sentence-transformers/all-MiniLM-L6-v2
-embedder_ft: models/minilm-contracts-ft          # primary retriever, declared on dev
-reranker: cross-encoder/ms-marco-MiniLM-L-6-v2   # used only as the abstention verifier
+embedder_ft: models/minilm-contracts-ft
+reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+generator: openai/gpt-oss-120b
 retrieval:
   top_k: 5
 abstain:
-  scorer: reranker_top1
-  # raw cross-encoder logits on the top-1 chunk, chosen on dev only (see configs/abstain_dev.json)
   confident_above: -6.788
   not_found_below: -8.806
