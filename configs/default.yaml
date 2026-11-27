@@ -2,7 +2,7 @@ chunking:
   size: 800
   overlap: 120
 embedder_base: sentence-transformers/all-MiniLM-L6-v2
-embedder_ft: models/minilm-contracts-ft
+embedder_ft: sindhisalam/minilm-contracts-ft
 reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
 generator: openai/gpt-oss-120b
 retrieval:
