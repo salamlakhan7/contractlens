@@ -1,0 +1,7 @@
+sentence-transformers>=6.3
+numpy>=2.0
+scikit-learn>=1.5
+rank-bm25==0.2.2
+pyyaml>=6.0
+python-dotenv>=1.0
+groq
