@@ -9,3 +9,5 @@ data/processed/contracts.jsonl
 data/finetune/
 models/
 false_answers.txt
+.pytest_cache/
+.ruff_cache/
