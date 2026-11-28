@@ -1,4 +1,5 @@
 [project]
+authors = [{ name = "Abdul Salam" }]
 name = "contractlens"
 version = "0.1.0"
 description = "Measured retrieval and grounded answering over CUAD legal contracts"

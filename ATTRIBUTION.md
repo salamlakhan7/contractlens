@@ -15,7 +15,6 @@ questions were rewritten as natural-language questions; answer spans were conver
 - cross-encoder/ms-marco-MiniLM-L-6-v2 (re-ranker / abstention verifier)
 - openai/gpt-oss-120b, accessed through the Groq API (answer generation)
 
-## AI assistance
-This project was developed with AI assistance (Claude). The question paraphrases used for training and
-held-out evaluation were drafted with AI assistance. Evaluation design, experiments and conclusions were
-reviewed by the author.
+## Author and AI assistance
+Author: Abdul Salam. All experiments were run by the author. An AI assistant (Claude) was used for design discussion, code and
+documentation drafting, and result review. The question paraphrases used for training and held-out evaluation were drafted with AI assistance.
