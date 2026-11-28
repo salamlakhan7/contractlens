@@ -1,3 +1,7 @@
+**Author:** Abdul Salam ([GitHub](https://github.com/salamlakhan7))
+ ([LinkedIn](https://linkedin.com/in/abdul-salam-501b2025b))
+
+
 # ContractLens
 
 Measured retrieval and grounded answering over commercial contracts (CUAD). Ask a clause question about one contract and get
@@ -117,8 +121,13 @@ tests/        chunker, metrics, fusion, citation parsing
 docs/         DECISIONS.md, PROGRESS.md (working log)
 ```
 
-## Attribution and AI assistance
+## Author, attribution and AI assistance
+
+**Author:** Abdul Salam. I ran every script and experiment in this repository, and all numbers in this README come from my own runs
+(local CPU, Kaggle GPU, Groq API). I used an AI assistant (Claude) for design discussion, drafting code and documentation, and reviewing
+results, and I am responsible for the claims made here. The question paraphrases used for fine-tuning and held-out evaluation were
+drafted with AI assistance.
 
 Data: CUAD v1 (The Atticus Project, CC BY 4.0), Hendrycks et al., arXiv:2103.06268. See `ATTRIBUTION.md` for models and licenses.
-This project was developed with AI assistance (Claude). Evaluation design, experiments and conclusions were reviewed by the author.
 Code is MIT licensed (`LICENSE`).
+
