@@ -87,7 +87,7 @@ rather than trusting a re-typed quote.
 - Generation results come from one prompt version and stratified samples of about 10 questions per clause type and answerability. Per-category numbers are descriptive only.
 - Abstention thresholds were tuned on dev; test numbers are slightly less optimistic.
 - Contracts are mostly US commercial agreements from SEC filings. No claim is made about other jurisdictions or document types.
-- The answer model is a hosted API; availability and rate limits change. No API or web front end is included.
+- The answer model is a hosted API; availability and rate limits change. There is no separate API service. The Streamlit demo runs on Streamlit's free hosting with usage caps. Its 8 contracts were hand-picked from the test split for variety, so demo answers are illustrations, not measurements; the measured results are the tables above.
 - Agentic retry (rewrite the question when confidence is low) was not built.
 
 ## Reproduce
@@ -105,7 +105,8 @@ pytest -q                                  # 19 tests, no model download needed
    `python -c "from huggingface_hub import snapshot_download; snapshot_download('sindhisalam/minilm-contracts-ft', local_dir='models/minilm-contracts-ft')"`
 3. Demo (needs `GROQ_API_KEY` in `.env`, see `.env.example`):
    `python scripts/demo_ask.py --contract c000 --question "Which state's or country's law governs this contract?"`
-4. Dev experiments are `scripts/03` to `scripts/12`; training data is built by `scripts/07_build_finetune_data.py` and the model is trained in `notebooks/kaggle_finetune_embedder.ipynb`; the sealed test run is `scripts/20_run_test_retrieval.py` and `scripts/21_run_test_generation.py`.
+   Web demo locally: `streamlit run app/streamlit_app.py` (uses the CUAD files if present, otherwise `data/demo/`).
+5. Dev experiments are `scripts/03` to `scripts/12`; training data is built by `scripts/07_build_finetune_data.py` and the model is trained in `notebooks/kaggle_finetune_embedder.ipynb`; the sealed test run is `scripts/20_run_test_retrieval.py` and `scripts/21_run_test_generation.py`.
 
 On CPU, embedding one split takes about 8 to 10 minutes per model and re-ranker scoring about 15 minutes; everything is cached under `data/indexes`.
 The generation scripts make up to 240 API calls and may need several runs because of rate limits.
@@ -120,6 +121,8 @@ experiments/results/   CSV outputs
 notebooks/    Kaggle fine-tuning notebook
 tests/        chunker, metrics, fusion, citation parsing
 docs/         DECISIONS.md, PROGRESS.md (working log)
+app/          streamlit_app.py (demo with usage caps)
+data/demo/    8 CUAD test contracts for the public demo (CC BY 4.0)
 ```
 
 ## Author, attribution and AI assistance
