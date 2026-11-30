@@ -87,3 +87,5 @@ Of 14 dev false answers: 7 clear model errors, 2 probable label gaps, 2 "non-exc
 Seed variance; generalization to unseen clause types; hand-reviewed test false answers; independently written (non-AI) question phrasings; the agent loop (not built); the fine-tuned model on non-CUAD contracts.
 
 PUBLIC (2026-11-28): repo https://github.com/salamlakhan7/contractlens is public; release v0.1.0 published; fine-tuned model on the Hub (sindhisalam/minilm-contracts-ft, verified identical to the local copy). README model-download command tested.
+
+DEPLOYED (2026-11-29): public demo at https://contractlens-rag-absalam.streamlit.app (Streamlit Community Cloud; 8 bundled contracts; caps 10/session, 150/day). Uses the Hub model and a separate Groq key stored as a host secret.
