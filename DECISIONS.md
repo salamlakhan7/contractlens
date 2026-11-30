@@ -12,5 +12,5 @@
 10. **Prompt written once and never tuned.** Dev failures were read by hand and documented as limitations instead of being used to tune the prompt that the test would then judge.
 11. **Quote check in three tiers, UI shows the source text.** A first strict check wrongly flagged many quotes (hyphen and bracket variants); it was corrected and the earlier claim retracted. Models can re-type text imperfectly, so the demo shows the original passage.
 12. **Agent loop not built.** It would need its own dev tuning and test run, on a rate-limited API; listed as future work.
-13. **Local demo, not hosted.** Free hosted CPU options were unreliable at the time (documentation and enforcement disagreed), so the project runs locally.
+13. **Free hosted demo with usage caps.** Hugging Face free CPU Spaces were unreliable at the time (documentation and enforcement disagreed), so the demo runs on Streamlit Community Cloud. It bundles 8 CUAD test contracts (CC BY 4.0), caps usage at 10 questions per session and 150 per day to protect the API quota, and warns users not to paste confidential text because passages go to a third-party API.
 14. **Refactor with a regression check.** Moving code into the package and fixing paths was verified by reproducing the dev sanity numbers and the sealed test CSV byte for byte.
