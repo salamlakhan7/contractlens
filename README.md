@@ -11,6 +11,7 @@ This is a research/portfolio project, not legal advice. Every design choice was 
 data, and the final system was evaluated once on a sealed test split.
 
 **Fine-tuned retriever on the Hugging Face Hub:** https://huggingface.co/sindhisalam/minilm-contracts-ft
+**Live demo:** https://contractlens-rag-absalam.streamlit.app (8 bundled test contracts or paste your own text; 10 questions per session and 150 per day; the app sleeps when idle, so the first load can be slow; do not paste confidential documents)
 
 ## Headline results (sealed test split: 77 contracts, 421 answerable and 503 unanswerable questions)
 
